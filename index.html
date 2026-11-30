@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>VideoEditor Pro | Нарезка и Субтитры</title>
     <style>
+        /* Базовые стили и фон */
         body {
             margin: 0;
             padding: 0;
@@ -14,11 +15,10 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
-            min-height: 100vh;
             overflow-x: hidden;
         }
-        /* Космический фон */
+        
+        /* Космический фон со звездами */
         .stars {
             position: fixed;
             top: 0;
@@ -29,81 +29,182 @@
             background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
             background-size: 50px 50px;
             opacity: 0.5;
+            animation: moveStars 100s linear infinite;
         }
+
+        @keyframes moveStars {
+            from { background-position: 0 0; }
+            to { background-position: 1000px 1000px; }
+        }
+
+        /* Анимация появления контента */
+        .fade-in {
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
         .container {
             text-align: center;
-            max-width: 800px;
+            max-width: 900px;
             padding: 20px;
             z-index: 1;
+            margin-top: 60px;
+            width: 100%;
         }
+
         h1 {
-            font-size: 3rem;
+            font-size: 3.5rem;
             margin-bottom: 10px;
             background: linear-gradient(90deg, #ff5e5e, #ff9a5e);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
+
         p.subtitle {
             font-size: 1.2rem;
             color: #aaaaaa;
             margin-bottom: 40px;
         }
+
+        /* Главная кнопка */
         .download-btn {
             display: inline-block;
             background: linear-gradient(90deg, #ff5e5e, #ff8a5e);
             color: white;
             text-decoration: none;
-            padding: 15px 40px;
+            padding: 18px 50px;
             border-radius: 30px;
-            font-size: 1.2rem;
+            font-size: 1.3rem;
             font-weight: bold;
             transition: transform 0.2s, box-shadow 0.2s;
             box-shadow: 0 4px 15px rgba(255, 94, 94, 0.4);
+            margin-bottom: 60px;
         }
+
         .download-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 20px rgba(255, 94, 94, 0.6);
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 6px 25px rgba(255, 94, 94, 0.7);
         }
+
+        /* Блок со скриншотами */
+        .screenshots {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 60px;
+            flex-wrap: wrap;
+        }
+
+        .screenshots img {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 15px;
+            border: 1px solid #3f3f4e;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transition: transform 0.3s;
+        }
+
+        .screenshots img:hover {
+            transform: scale(1.02);
+        }
+
+        /* Карточки с фишками */
         .features {
             display: flex;
             justify-content: center;
             gap: 20px;
-            margin-top: 60px;
             flex-wrap: wrap;
+            margin-bottom: 60px;
         }
+
         .feature-card {
             background: rgba(42, 42, 53, 0.8);
             border: 1px solid #3f3f4e;
             border-radius: 15px;
-            padding: 20px;
-            width: 200px;
+            padding: 25px;
+            width: 220px;
             text-align: center;
             backdrop-filter: blur(10px);
+            transition: border-color 0.3s;
         }
+
+        .feature-card:hover {
+            border-color: #ff5e5e;
+        }
+
         .feature-card h3 {
             color: #ff5e5e;
             margin-top: 0;
         }
+
         .feature-card p {
-            font-size: 0.9rem;
+            font-size: 0.95rem;
             color: #cccccc;
         }
+
+        /* Инструкция */
+        .instructions {
+            background: rgba(30, 30, 38, 0.9);
+            border: 1px solid #3f3f4e;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: left;
+            max-width: 700px;
+            margin: 0 auto 60px auto;
+        }
+
+        .instructions h2 {
+            color: #ff5e5e;
+            margin-top: 0;
+            text-align: center;
+        }
+
+        .instructions ol {
+            line-height: 1.8;
+            padding-left: 20px;
+        }
+
+        .instructions li {
+            margin-bottom: 15px;
+            color: #dddddd;
+        }
+
+        .instructions code {
+            background-color: #1e1e26;
+            padding: 4px 8px;
+            border-radius: 5px;
+            color: #ff9a5e;
+            font-family: monospace;
+        }
+
         footer {
-            margin-top: 60px;
-            font-size: 0.8rem;
+            margin-bottom: 40px;
+            font-size: 0.85rem;
             color: #666666;
+            text-align: center;
         }
     </style>
 </head>
 <body>
     <div class="stars"></div>
-    <div class="container">
+    
+    <div class="container fade-in">
         <h1>VideoEditor Pro</h1>
         <p class="subtitle">Автоматическая нарезка и умные субтитры для TikTok. Бесплатно. Локально. Без водяных знаков.</p>
         
-        <!-- ВАЖНО: Замените ссылку ниже на ссылку к вашему файлу -->
+        <!-- ЗАМЕНИТЕ ССЫЛКУ НИЖЕ -->
         <a href="https://ваша-ссылка-на-файл.zip" class="download-btn">Скачать для Windows</a>
         
+        <!-- БЛОК СКРИНШОТОВ (Замените screen1.png и screen2.png на ваши файлы) -->
+        <div class="screenshots">
+            <img src="screen1.png" alt="Интерфейс программы">
+            <img src="screen2.png" alt="Генерация субтитров">
+        </div>
+
         <div class="features">
             <div class="feature-card">
                 <h3>🎙️ Whisper AI</h3>
@@ -118,9 +219,22 @@
                 <p>Автоматически делает вертикальные видео для TikTok и Reels.</p>
             </div>
         </div>
+
+        <div class="instructions">
+            <h2>📦 Как установить и запустить</h2>
+            <ol>
+                <li><b>Скачайте архив</b> по кнопке выше и распакуйте его в удобную папку.</li>
+                <li>Убедитесь, что у вас установлен <b>Python</b> (если нет, скачайте с официального сайта).</li>
+                <li><b>Запустите <code>Запуск.bat</code></b> — откроется программа, и вы сможете пользоваться видеоредактором.</li>
+            </ol>
+            <p style="color: #888; font-size: 0.9rem; margin-top: 15px;">
+                * При первом запуске нейросеть Whisper скачает модель (около 150 МБ) для распознавания речи. Пожалуйста, подождите.
+            </p>
+        </div>
         
         <footer>
-            Файлы не загружаются на сервер: всё обрабатывается прямо на вашем ПК.
+            Файлы не загружаются на сервер: всё обрабатывается прямо на вашем ПК.<br>
+            © 2026 Enver. Сделано с любовью к видео.
         </footer>
     </div>
 </body>
